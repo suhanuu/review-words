@@ -33,7 +33,6 @@
   }
   function loadApp(){
     var app=document.createElement('script');app.src='./assets/app.js';
-    app.onload=function(){var ext=document.createElement('script');ext.src='./assets/modules/reviewwords-enhancements.js';document.body.appendChild(ext);};
     document.body.appendChild(app);
   }
   boot();
