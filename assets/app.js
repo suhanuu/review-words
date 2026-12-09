@@ -164,10 +164,7 @@
   // ================= 日期与文案 ===================
   // 纯函数都在 assets/modules/core/format.js（带单测），这里取本地别名，调用处不用改。
   var Fmt = window.RWFormat;
-  var pad = Fmt.pad, todayKey = Fmt.todayKey, dayKeyOf = Fmt.dayKeyOf, mmss = Fmt.mmss,
-      humanGap = Fmt.humanGap, countdownText = Fmt.countdownText,
-      minutesText = Fmt.minutesText, hoursText = Fmt.hoursText, durationLabel = Fmt.durationLabel,
-      monthSeries = Fmt.monthSeries, shiftMonthKey = Fmt.shiftMonthKey;
+  var todayKey = Fmt.todayKey, dayKeyOf = Fmt.dayKeyOf, humanGap = Fmt.humanGap;
 
   function dayEntry() {
     var k = todayKey();

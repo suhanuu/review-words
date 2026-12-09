@@ -15,11 +15,7 @@
   var KEYS = RWStore.KEYS;
   var AI_SETTINGS = KEYS.aiSettings;
 
-  function today() {
-    var d = new Date();
-    var pad = function (n) { return n < 10 ? "0" + n : "" + n; };
-    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
-  }
+  var today = window.RWFormat.todayKey;
 
   function backup() {
     var data = {

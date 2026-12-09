@@ -39,16 +39,11 @@
     SELECTION = KEYS.weakSelection;
   var RECOMMEND_MIN = 6,
     RECOMMEND_MAX = 12,
-    SWEET_MIN = 8,
-    SWEET_MAX = 10,
     HARD_MAX = 24;
 
   // 文案只在这里拼：以后调整区间，页面上的说明、计数、确认弹窗会一起变
   function rangeText() {
     return RECOMMEND_MIN + "–" + RECOMMEND_MAX;
-  }
-  function sweetText() {
-    return SWEET_MIN + "–" + SWEET_MAX;
   }
   function get(k, d) {
     return RWStore.get(k, d);
@@ -103,13 +98,6 @@
         return b.rank - a.rank || a.word.localeCompare(b.word);
       });
   }
-  function weakGroups() {
-    var out = { forgot: [], fuzzy: [] };
-    weak().forEach(function (x) {
-      out[x.group].push(x);
-    });
-    return out;
-  }
   function selectionMap() {
     var m = get(SELECTION, {});
     return m && typeof m === "object" && !Array.isArray(m) ? m : {};
@@ -160,24 +148,14 @@
     renderWeakCalendar();
   }
 
-  function pad2(n) {
-    return n < 10 ? "0" + n : "" + n;
-  }
-  function todayKey() {
-    var d = new Date();
-    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
-  }
+  var pad2 = window.RWFormat.pad;
+  var todayKey = window.RWFormat.todayKey;
+  var shiftMonth = window.RWFormat.shiftMonthKey;
   function monthOf(key) {
     return String(key || todayKey()).slice(0, 7);
   }
   function monthLabel(key) {
     return Number(key.slice(5, 7)) + " 月";
-  }
-  function shiftMonth(key, delta) {
-    var y = Number(key.slice(0, 4)),
-      m = Number(key.slice(5, 7)) - 1 + delta,
-      d = new Date(y, m, 1);
-    return d.getFullYear() + "-" + pad2(d.getMonth() + 1);
   }
   function dayLabel(key) {
     var d = new Date(key + "T00:00:00");
@@ -633,16 +611,6 @@
     box.setAttribute("aria-label", message || "作文生成状态");
   }
 
-  function today() {
-    var d = new Date();
-    return (
-      d.getFullYear() +
-      "-" +
-      String(d.getMonth() + 1).padStart(2, "0") +
-      "-" +
-      String(d.getDate()).padStart(2, "0")
-    );
-  }
   function readAISettings() {
     return get(AI_SETTINGS, {});
   }
@@ -1004,7 +972,7 @@
       var a = saveCurrentArticle({
         id: "article-" + Date.now(),
         bookId: active(),
-        date: today(),
+        date: todayKey(),
         title: data.title || "Daily weak-word writing",
         content: String(data.content),
         translation: String(data.translation),
@@ -1036,10 +1004,10 @@
       $("aiStatus").textContent = "生成成功";
       setGenerationProgress("success", "生成成功 · " + wc + " 词");
       var tasks = get(TASKS, {}),
-        k = active() + ":" + today();
+        k = active() + ":" + todayKey();
       tasks[k] = {
         bookId: active(),
-        date: today(),
+        date: todayKey(),
         status: "已生成",
         articleId: a.id,
         createdAt: Date.now(),
@@ -1144,7 +1112,7 @@
         var rec = get("reviewwords.typingRecords.v1", []);
         rec.unshift({
           bookId: active(),
-          date: today(),
+          date: todayKey(),
           at: Date.now(),
           lang: lang,
           mode: (modeBtn && modeBtn.dataset.typingMode) || "strict",
